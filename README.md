@@ -1,0 +1,65 @@
+# Claude Limit
+
+A tiny macOS menu bar app that shows your current Claude subscription limits.
+
+The menu bar shows two numbers, for example `27% · 69%`: how much of your 5-hour session limit and of your weekly limit you have used. Click it for every limit on your plan, when each one resets, a refresh button and a "Launch at login" switch.
+
+> Unofficial. Not affiliated with or endorsed by Anthropic. It relies on an undocumented endpoint that can change or disappear at any time.
+
+## Requirements
+
+- macOS 14 or later
+- Xcode or the Swift toolchain (Swift 5.10+) to build
+- [Claude Code](https://claude.com/claude-code) installed and signed in with a Claude subscription (Pro or Max). API-key billing is not covered.
+
+## Install
+
+```bash
+git clone https://github.com/ui-d/claude-limit.git
+cd claude-limit
+./scripts/build-app.sh
+cp -R "build/Claude Limit.app" /Applications/
+open "/Applications/Claude Limit.app"
+```
+
+The app is ad-hoc signed and built on your own machine, so there is no download to trust and no Gatekeeper warning.
+
+## How it works
+
+1. It reads the Claude Code login from the macOS Keychain item `Claude Code-credentials`, through `/usr/bin/security` — the same way Claude Code reads it. The app never writes to the Keychain.
+2. It calls `GET https://api.anthropic.com/api/oauth/usage` with that token, the endpoint behind `/usage` in Claude Code.
+3. It refreshes every 2 minutes and whenever you open the dropdown.
+
+The token is only ever sent to `api.anthropic.com`. Nothing is stored or sent anywhere else.
+
+### Login renewal uses a little of your quota
+
+Claude Code's access token expires after about 8 hours, and the CLI only renews it when it runs a prompt. When the stored token has expired, the app runs one minimal Haiku prompt through the `claude` CLI (`claude -p "Reply with: ok" --model haiku`) so that Claude Code renews its own login. It does this at most once every 15 minutes. If you use Claude Code regularly, the token stays fresh and this rarely happens.
+
+## Command line
+
+Print the limits once and exit:
+
+```bash
+"/Applications/Claude Limit.app/Contents/MacOS/ClaudeLimit" --print
+```
+
+```
+Menu bar: 27% · 69%
+Session (5h): 27% (resets in 3h 52m)
+Weekly · all models: 69% (resets in 13h 52m)
+```
+
+## Development
+
+```bash
+swift test              # unit tests (Swift Testing)
+./scripts/build-app.sh  # release build into build/Claude Limit.app
+```
+
+- `Sources/ClaudeLimitCore` — parsing and formatting, no I/O, fully unit tested
+- `Sources/ClaudeLimit` — Keychain read, network call, SwiftUI menu bar UI
+
+## License
+
+[MIT](LICENSE)
