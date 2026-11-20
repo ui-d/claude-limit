@@ -3,12 +3,22 @@ import Foundation
 public enum UsageFormatter {
     public static let placeholderTitle = "–%"
 
-    /// Menu bar text: session percent, then weekly percent, e.g. "24% · 53%".
+    /// Menu bar text with a short label per limit, e.g. "5h 24% · 7d 53% · Fable 50%".
     public static func menuBarTitle(_ limits: [UsageLimit]) -> String {
-        let parts = [LimitKind.session, LimitKind.weeklyAll]
-            .compactMap { kind in limits.first { $0.kind == kind } }
-            .map { percentText($0.percent) }
+        let parts = limits.compactMap { limit in
+            shortLabel(limit).map { "\($0) \(percentText(limit.percent))" }
+        }
         return parts.isEmpty ? placeholderTitle : parts.joined(separator: " · ")
+    }
+
+    /// Short menu bar label; nil for limits that are only shown in the dropdown.
+    static func shortLabel(_ limit: UsageLimit) -> String? {
+        switch limit.kind {
+        case LimitKind.session: return "5h"
+        case LimitKind.weeklyAll: return "7d"
+        case LimitKind.weeklyScoped: return limit.scopeName
+        default: return nil
+        }
     }
 
     public static func percentText(_ percent: Double) -> String {

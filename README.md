@@ -2,7 +2,7 @@
 
 A tiny macOS menu bar app that shows your current Claude subscription limits.
 
-The menu bar shows two numbers, for example `27% · 69%`: how much of your 5-hour session limit and of your weekly limit you have used. Click it for every limit on your plan, when each one resets, a refresh button and a "Launch at login" switch.
+The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% · Fable 52%`: how much you have used of your 5-hour session limit, your weekly limit, and any per-model weekly limit on your plan. Click it for every limit on your plan, when each one resets, a refresh button and a "Launch at login" switch.
 
 > Unofficial. Not affiliated with or endorsed by Anthropic. It relies on an undocumented endpoint that can change or disappear at any time.
 
@@ -45,7 +45,7 @@ Print the limits once and exit:
 ```
 
 ```
-Menu bar: 27% · 69%
+Menu bar: 5h 27% · 7d 69%
 Session (5h): 27% (resets in 3h 52m)
 Weekly · all models: 69% (resets in 13h 52m)
 ```

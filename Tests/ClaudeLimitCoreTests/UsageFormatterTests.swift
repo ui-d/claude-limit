@@ -6,14 +6,20 @@ import Testing
 struct UsageFormatterTests {
     private static let now = Date(timeIntervalSince1970: 1_000_000)
 
-    private func limit(_ kind: String, _ percent: Double) -> UsageLimit {
-        UsageLimit(kind: kind, percent: percent, severity: "normal", resetsAt: nil, scopeName: nil)
+    private func limit(_ kind: String, _ percent: Double, scope: String? = nil) -> UsageLimit {
+        UsageLimit(kind: kind, percent: percent, severity: "normal", resetsAt: nil, scopeName: scope)
     }
 
-    @Test("Menu bar title shows session then weekly")
-    func menuBarTitleShowsSessionAndWeekly() {
-        let limits = [limit("session", 24), limit("weekly_all", 53.4), limit("weekly_scoped", 50)]
-        #expect(UsageFormatter.menuBarTitle(limits) == "24% · 53%")
+    @Test("Menu bar title labels session, weekly and per-model limits")
+    func menuBarTitleLabelsEachLimit() {
+        let limits = [limit("session", 24), limit("weekly_all", 53.4), limit("weekly_scoped", 50, scope: "Fable")]
+        #expect(UsageFormatter.menuBarTitle(limits) == "5h 24% · 7d 53% · Fable 50%")
+    }
+
+    @Test("Per-model limit without a name is left out of the menu bar")
+    func menuBarTitleSkipsUnnamedScopedLimit() {
+        let limits = [limit("session", 24), limit("weekly_scoped", 50)]
+        #expect(UsageFormatter.menuBarTitle(limits) == "5h 24%")
     }
 
     @Test("Menu bar title without data shows a placeholder")
@@ -23,7 +29,7 @@ struct UsageFormatterTests {
 
     @Test("Menu bar title rounds and works with only a session limit")
     func menuBarTitleWithOnlySession() {
-        #expect(UsageFormatter.menuBarTitle([limit("session", 99.6)]) == "100%")
+        #expect(UsageFormatter.menuBarTitle([limit("session", 99.6)]) == "5h 100%")
     }
 
     private static let resetCases: [(TimeInterval, String)] = [
