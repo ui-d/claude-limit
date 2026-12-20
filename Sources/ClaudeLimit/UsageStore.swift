@@ -2,6 +2,24 @@ import ClaudeLimitCore
 import Foundation
 import os
 
+/// What the app last learned about one subscription (Claude or GPT).
+struct ProviderUsage: Equatable {
+    var limits: [UsageLimit] = []
+    var errorMessage: String?
+    /// False when there is no login for this provider at all; its section is then hidden.
+    var isConfigured = true
+    var planName: String?
+
+    /// Keeps the last known limits on failure; only records why they are stale.
+    func failed(_ error: Error, notConfigured: Bool) -> ProviderUsage {
+        var next = self
+        next.errorMessage = error.localizedDescription
+        next.isConfigured = !notConfigured
+        if notConfigured { next.limits = [] }
+        return next
+    }
+}
+
 @MainActor
 final class UsageStore: ObservableObject {
     private static let pollInterval: Duration = .seconds(120)
@@ -9,15 +27,27 @@ final class UsageStore: ObservableObject {
     private static let minRenewInterval: TimeInterval = 15 * 60
     private static let logger = Logger(subsystem: "local.claudelimit.menubar", category: "usage")
 
-    @Published private(set) var limits: [UsageLimit] = []
+    @Published private(set) var claude = ProviderUsage()
+    @Published private(set) var gpt = ProviderUsage()
     @Published private(set) var lastUpdated: Date?
-    @Published private(set) var errorMessage: String?
     @Published private(set) var isLoading = false
 
     private var lastRenewAttempt: Date?
     private var pollTask: Task<Void, Never>?
 
-    var menuBarTitle: String { UsageFormatter.menuBarTitle(limits) }
+    var menuBarTitle: String { UsageFormatter.menuBarTitle(claude: claude.limits, gpt: gpt.limits) }
+
+    /// Hide a provider that has no login, unless neither has one (then both explain how to sign in).
+    var showsClaude: Bool { claude.isConfigured || !gpt.isConfigured }
+    var showsGPT: Bool { gpt.isConfigured }
+
+    /// Errors of the providers that are shown, for `--print` and the exit status.
+    var visibleErrors: [String] {
+        [
+            showsClaude ? claude.errorMessage.map { "Claude: \($0)" } : nil,
+            showsGPT ? gpt.errorMessage.map { "GPT: \($0)" } : nil,
+        ].compactMap { $0 }
+    }
 
     init(autoRefresh: Bool = true) {
         guard autoRefresh else { return }
@@ -34,19 +64,38 @@ final class UsageStore: ObservableObject {
         isLoading = true
         defer { isLoading = false }
 
+        async let claudeResult = refreshedClaude()
+        async let gptResult = refreshedGPT()
+        let (nextClaude, nextGPT) = await (claudeResult, gptResult)
+
+        claude = nextClaude
+        gpt = nextGPT
+        lastUpdated = Date()
+        Self.logger.notice("Refreshed: \(self.menuBarTitle, privacy: .public)")
+    }
+
+    private func refreshedClaude() async -> ProviderUsage {
         do {
-            limits = try await fetchLimits()
-            lastUpdated = Date()
-            errorMessage = nil
-            Self.logger.notice("Refreshed: \(self.menuBarTitle, privacy: .public)")
+            return ProviderUsage(limits: try await fetchClaudeLimits())
         } catch {
-            // Keep showing the last known limits; only surface why they are stale.
-            errorMessage = error.localizedDescription
-            Self.logger.error("Refresh failed: \(String(describing: error), privacy: .public)")
+            Self.logger.error("Claude refresh failed: \(String(describing: error), privacy: .public)")
+            let notConfigured = (error as? CredentialStoreError) == .notLoggedIn
+            return claude.failed(error, notConfigured: notConfigured)
         }
     }
 
-    private func fetchLimits() async throws -> [UsageLimit] {
+    private func refreshedGPT() async -> ProviderUsage {
+        do {
+            let usage = try await CodexUsageClient.fetchWithStoredLogin()
+            return ProviderUsage(limits: usage.limits, planName: usage.planType?.capitalized)
+        } catch {
+            Self.logger.error("GPT refresh failed: \(String(describing: error), privacy: .public)")
+            let notConfigured = (error as? CodexError).map { $0 == .notConfigured || $0 == .notChatGPTLogin } ?? false
+            return gpt.failed(error, notConfigured: notConfigured)
+        }
+    }
+
+    private func fetchClaudeLimits() async throws -> [UsageLimit] {
         let stored = try await CredentialStore.load()
         let credentials = stored.isExpired(at: Date()) ? try await renewedCredentials() : stored
 

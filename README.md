@@ -1,16 +1,21 @@
 # Claude Limit
 
-A tiny macOS menu bar app that shows your current Claude subscription limits.
+A tiny macOS menu bar app that shows your current Claude subscription limits, and your ChatGPT (GPT / Codex) limits too.
 
-The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% · Fable 52%`: how much you have used of your 5-hour session limit, your weekly limit, and any per-model weekly limit on your plan. Click it for every limit on your plan, when each one resets, a refresh button and a "Launch at login" switch.
+The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% · Fable 52% | GPT 5h 14% · 7d 7%`: how much you have used of your 5-hour session limit, your weekly limit, and any per-model weekly limit on your plan, then the same for your ChatGPT plan after the `|`. Click it for every limit on each plan, when each one resets, a refresh button and a "Launch at login" switch.
 
-> Unofficial. Not affiliated with or endorsed by Anthropic. It relies on an undocumented endpoint that can change or disappear at any time.
+If only one of the two is signed in, the app shows just that one.
+
+> Unofficial. Not affiliated with or endorsed by Anthropic or OpenAI. It relies on undocumented endpoints that can change or disappear at any time.
 
 ## Requirements
 
 - macOS 14 or later
 - Xcode or the Swift toolchain (Swift 5.10+) to build
-- [Claude Code](https://claude.com/claude-code) installed and signed in with a Claude subscription (Pro or Max). API-key billing is not covered.
+- [Claude Code](https://claude.com/claude-code) installed and signed in with a Claude subscription (Pro or Max), and/or
+- the [Codex CLI](https://github.com/openai/codex) signed in with a ChatGPT plan (`codex login`).
+
+API-key billing is not covered for either.
 
 ## Install
 
@@ -32,6 +37,14 @@ The app is ad-hoc signed and built on your own machine, so there is no download 
 
 The token is only ever sent to `api.anthropic.com`. Nothing is stored or sent anywhere else.
 
+### GPT limits
+
+1. It reads the Codex CLI login from `~/.codex/auth.json` (or `$CODEX_HOME/auth.json`), read-only.
+2. It calls `GET https://chatgpt.com/backend-api/wham/usage` with that token and your ChatGPT account id, the endpoint behind `/status` in Codex.
+3. The primary window is shown as the session limit, the secondary as the weekly one, plus any per-model limits.
+
+The ChatGPT token is only ever sent to `chatgpt.com`. The app never refreshes it: the Codex CLI renews its own login whenever you use it (its token lasts several days). If it has expired, the dropdown asks you to run `codex` once.
+
 ### Login renewal uses a little of your quota
 
 Claude Code's access token expires after about 8 hours, and the CLI only renews it when it runs a prompt. When the stored token has expired, the app runs one minimal Haiku prompt through the `claude` CLI (`claude -p "Reply with: ok" --model haiku`) so that Claude Code renews its own login. It does this at most once every 15 minutes. If you use Claude Code regularly, the token stays fresh and this rarely happens.
@@ -45,9 +58,11 @@ Print the limits once and exit:
 ```
 
 ```
-Menu bar: 5h 27% · 7d 69%
-Session (5h): 27% (resets in 3h 52m)
-Weekly · all models: 69% (resets in 13h 52m)
+Menu bar: 5h 27% · 7d 69% | GPT 5h 14% · 7d 7%
+Claude · Session (5h): 27% (resets in 3h 52m)
+Claude · Weekly · all models: 69% (resets in 13h 52m)
+GPT · Session (5h): 14% (resets in 4h 51m)
+GPT · Weekly · all models: 7% (resets in 6d 8h)
 ```
 
 ## Development
