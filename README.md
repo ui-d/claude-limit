@@ -2,7 +2,7 @@
 
 A tiny macOS menu bar app that shows your current Claude subscription limits, and your ChatGPT (GPT / Codex) limits too.
 
-The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% · Fable 52% | GPT 5h 14% · 7d 7%`: how much you have used of your 5-hour session limit, your weekly limit, and any per-model weekly limit on your plan, then the same for your ChatGPT plan after the `|`. Click it for every limit on each plan, when each one resets, a refresh button and a "Launch at login" switch.
+The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% · Fable 52%`: how much you have used of your 5-hour session limit, your weekly limit, and any per-model weekly limit on your plan. With a ChatGPT plan signed in too, it switches to a compact form so it still fits beside the notch: `5h 27 · 7d 69 · Fable 52 | G 14 · 7`, where the numbers after `G` are your ChatGPT session and weekly usage in percent. Click it for every limit on each plan, when each one resets, a refresh button and a "Launch at login" switch.
 
 If only one of the two is signed in, the app shows just that one.
 
@@ -58,7 +58,7 @@ Print the limits once and exit:
 ```
 
 ```
-Menu bar: 5h 27% · 7d 69% | GPT 5h 14% · 7d 7%
+Menu bar: 5h 27 · 7d 69 | G 14 · 7
 Claude · Session (5h): 27% (resets in 3h 52m)
 Claude · Weekly · all models: 69% (resets in 13h 52m)
 GPT · Session (5h): 14% (resets in 4h 51m)

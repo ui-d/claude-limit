@@ -32,11 +32,11 @@ struct UsageFormatterTests {
         #expect(UsageFormatter.menuBarTitle([limit("session", 99.6)]) == "5h 100%")
     }
 
-    @Test("Combined title keeps Claude unprefixed and prefixes GPT")
+    @Test("Combined title is compact: no % signs, GPT numbers only after G")
     func combinedTitleWithBothProviders() {
-        let claude = [limit("session", 24), limit("weekly_all", 53)]
-        let gpt = [limit("session", 10), limit("weekly_all", 6)]
-        #expect(UsageFormatter.menuBarTitle(claude: claude, gpt: gpt) == "5h 24% · 7d 53% | GPT 5h 10% · 7d 6%")
+        let claude = [limit("session", 24), limit("weekly_all", 53.4), limit("weekly_scoped", 44, scope: "Fable")]
+        let gpt = [limit("session", 10), limit("weekly_all", 6), limit("weekly_scoped", 90, scope: "Astra")]
+        #expect(UsageFormatter.menuBarTitle(claude: claude, gpt: gpt) == "5h 24 · 7d 53 · Fable 44 | G 10 · 6")
     }
 
     @Test("Combined title with only one provider")

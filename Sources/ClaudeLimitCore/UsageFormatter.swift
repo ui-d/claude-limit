@@ -11,13 +11,28 @@ public enum UsageFormatter {
         return parts.isEmpty ? placeholderTitle : parts.joined(separator: " · ")
     }
 
-    /// Menu bar text for both subscriptions: Claude unprefixed (as before), GPT after a "|".
-    /// e.g. "5h 24% · 7d 53% | GPT 5h 10% · 7d 6%".
+    /// Menu bar text for both subscriptions. With one signed in, that one in full
+    /// ("5h 24% · 7d 53%" or "GPT 5h 10% · 7d 6%"). With both, a compact form that fits
+    /// next to the notch: "5h 24 · 7d 53 · Fable 44 | G 10 · 6" (GPT session · weekly).
     public static func menuBarTitle(claude: [UsageLimit], gpt: [UsageLimit]) -> String {
-        let claudePart = claude.isEmpty ? nil : menuBarTitle(claude)
-        let gptPart = gpt.isEmpty ? nil : "GPT \(menuBarTitle(gpt))"
-        let parts = [claudePart, gptPart].compactMap { $0 }
-        return parts.isEmpty ? placeholderTitle : parts.joined(separator: " | ")
+        switch (claude.isEmpty, gpt.isEmpty) {
+        case (true, true): return placeholderTitle
+        case (false, true): return menuBarTitle(claude)
+        case (true, false): return "GPT \(menuBarTitle(gpt))"
+        case (false, false):
+            let claudePart = claude.compactMap { limit in
+                shortLabel(limit).map { "\($0) \(number(limit.percent))" }
+            }
+            let gptPart = gpt
+                .filter { $0.kind == LimitKind.session || $0.kind == LimitKind.weeklyAll }
+                .map { number($0.percent) }
+            let sides = [claudePart.joined(separator: " · "), gptPart.isEmpty ? "" : "G " + gptPart.joined(separator: " · ")]
+            return sides.filter { !$0.isEmpty }.joined(separator: " | ")
+        }
+    }
+
+    private static func number(_ percent: Double) -> String {
+        "\(Int(percent.rounded()))"
     }
 
     /// Compact window length: "30m", "5h", "1d", "7d". Falls back to minutes for odd lengths.
@@ -39,7 +54,7 @@ public enum UsageFormatter {
     }
 
     public static func percentText(_ percent: Double) -> String {
-        "\(Int(percent.rounded()))%"
+        "\(number(percent))%"
     }
 
     public static func resetDescription(_ resetsAt: Date?, now: Date) -> String {
