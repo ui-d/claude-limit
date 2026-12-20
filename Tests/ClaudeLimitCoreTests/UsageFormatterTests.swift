@@ -32,7 +32,39 @@ struct UsageFormatterTests {
         #expect(UsageFormatter.menuBarTitle([limit("session", 99.6)]) == "5h 100%")
     }
 
-    private static let resetCases: [(TimeInterval, String)] = [
+    @Test("Combined title is compact: no % signs, GPT numbers only after G")
+    func combinedTitleWithBothProviders() {
+        let claude = [limit("session", 24), limit("weekly_all", 53.4), limit("weekly_scoped", 44, scope: "Fable")]
+        let gpt = [limit("session", 10), limit("weekly_all", 6), limit("weekly_scoped", 90, scope: "Astra")]
+        #expect(UsageFormatter.menuBarTitle(claude: claude, gpt: gpt) == "5h 24 · 7d 53 · Fable 44 | G 10 · 6")
+    }
+
+    @Test("Combined title with only one provider")
+    func combinedTitleWithOneProvider() {
+        let gpt = [limit("session", 10)]
+        #expect(UsageFormatter.menuBarTitle(claude: [], gpt: gpt) == "GPT 5h 10%")
+        #expect(UsageFormatter.menuBarTitle(claude: [limit("session", 3)], gpt: []) == "5h 3%")
+        #expect(UsageFormatter.menuBarTitle(claude: [], gpt: []) == "–%")
+    }
+
+    @Test("Short label follows the window length when known")
+    func shortLabelUsesWindowLength() {
+        let hourly = UsageLimit(kind: "session", percent: 5, severity: "normal", resetsAt: nil,
+                                scopeName: nil, windowSeconds: 3_600)
+        #expect(UsageFormatter.menuBarTitle([hourly]) == "1h 5%")
+        #expect(hourly.label == "Session (1h)")
+    }
+
+    private static let durationCases: [(Int, String)] = [
+        (18_000, "5h"), (604_800, "7d"), (86_400, "1d"), (1_800, "30m"), (5_400, "90m"),
+    ]
+
+    @Test("Window length label", arguments: durationCases)
+    func durationLabel(seconds: Int, expected: String) {
+        #expect(UsageFormatter.durationLabel(seconds) == expected)
+    }
+
+    private static let resetCases:[(TimeInterval, String)] = [
         (2_700, "resets in 45m"),
         (14_160, "resets in 3h 56m"),
         (187_200, "resets in 2d 4h"),

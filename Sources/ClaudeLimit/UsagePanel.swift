@@ -9,28 +9,14 @@ struct UsagePanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Claude limits").font(.headline)
-
-            if store.limits.isEmpty {
-                Text(store.errorMessage ?? "Loading…")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                TimelineView(.periodic(from: .now, by: 30)) { context in
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(store.limits) { limit in
-                            LimitRow(limit: limit, now: context.date)
-                        }
-                    }
-                }
+            if store.showsClaude {
+                ProviderSection(title: "Claude", usage: store.claude)
             }
-
-            if !store.limits.isEmpty, let error = store.errorMessage {
-                Label(error, systemImage: "exclamationmark.triangle")
-                    .font(.caption)
-                    .foregroundStyle(.orange)
-                    .fixedSize(horizontal: false, vertical: true)
+            if store.showsClaude && store.showsGPT {
+                Divider()
+            }
+            if store.showsGPT {
+                ProviderSection(title: "GPT", usage: store.gpt)
             }
 
             Divider()
@@ -69,6 +55,43 @@ struct UsagePanel: View {
             launchAtLoginError = nil
         } catch {
             launchAtLoginError = "Could not change launch at login: \(error.localizedDescription)"
+        }
+    }
+}
+
+private struct ProviderSection: View {
+    let title: String
+    let usage: ProviderUsage
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("\(title) limits").font(.headline)
+                if let plan = usage.planName {
+                    Text(plan).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+
+            if usage.limits.isEmpty {
+                Text(usage.errorMessage ?? "Loading…")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                TimelineView(.periodic(from: .now, by: 30)) { context in
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(usage.limits) { limit in
+                            LimitRow(limit: limit, now: context.date)
+                        }
+                    }
+                }
+                if let error = usage.errorMessage {
+                    Label(error, systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
         }
     }
 }
