@@ -1,164 +1,104 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miarka: Claude and ChatGPT limits in your Mac menu bar</title>
-<meta name="description" content="A free, open-source macOS menu bar app that shows how much of your Claude and ChatGPT (Codex) plan limits you have used, and when they reset.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Miarka: Claude and ChatGPT limits in your Mac menu bar</title>
+<meta name="description" content="Track Claude and ChatGPT subscription limits and reset times in your Mac menu bar with Miarka, a free, open-source app.">
 <link rel="canonical" href="https://ui-d.github.io/miarka/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ui-d.github.io/miarka/">
 <meta property="og:title" content="Miarka: Claude and ChatGPT limits in your Mac menu bar">
-<meta property="og:description" content="See how much of your Claude and ChatGPT (Codex) limits you have used, and when they reset. Free and open source.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a63e0'/%3E%3Cpath d='M7 12h18M7 20h18' stroke='white' stroke-opacity='.35' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M7 12h11M7 20h5' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta property="og:description" content="Track Claude and ChatGPT subscription limits and reset times in your Mac menu bar. Free and open source.">
+<meta property="og:image" content="https://ui-d.github.io/miarka/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Miarka: Your AI limits, at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="hills.webp"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('miarka-theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 </head>
 <body>
-<header>
-  <nav class="wrap" aria-label="Main">
-    <a class="name" href="#top">Miarka</a>
-    <a href="#features">Features</a>
-    <a href="#privacy">Privacy</a>
-    <a href="#install">Install</a>
-    <a href="#faq">FAQ</a>
-    <a href="https://github.com/ui-d/miarka">GitHub</a>
-  </nav>
-</header>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="12"/><g stroke="#faffec" fill="none" stroke-width="2.7" stroke-linecap="round"><path d="M8 26a12 12 0 1 1 24 0" stroke-dasharray="1 4.9"/><path d="M20 24l7-9"/></g><circle cx="20" cy="24" r="3" fill="#faffec"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.11.82 2.24v3.24c0 .32.22.69.83.57A12 12 0 0 0 12 .5"/></symbol>
+<symbol id="apple" viewBox="0 0 24 24"><path d="M17 0q.1 4.6-5 5.7Q12.4 1 17 0M21 8.5c-5.4 3.4-2.6 8.3.4 9.2-3.8 9.2-5.9 5-9 5-3.3 0-4.9 4-9-5C0 10 5 4 10 6q2.2 1.1 4 0 4.2-1.7 7 2.5"/></symbol>
+<symbol id="claude" viewBox="0 0 24 24"><path fill="#d66b41" d="M11 1h2l-.2 8 4-7 1.8 1-4.2 7 7-4 1 2-7.3 3 8 .1v2l-8-.1 7 4-1.2 1.9-6.7-4.4 4 7.3-2 1-3.5-7.4.2 8h-2l.1-8-4 7.1-1.9-1 4.6-7-7.5 4-1-2 7.4-3.6-8 .3v-2l8-.3-7.1-3.8 1-1.8 7.2 4.4-4.3-7 2-1 3.6 7.2Z"/></symbol>
+<symbol id="gpt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path id="arc" d="M9 10.27V5.3a5.4 5.4 0 0 1 9.8 2.1" transform="translate(0 1)"/><use href="#arc" transform="rotate(60 12 12)"/><use href="#arc" transform="rotate(120 12 12)"/><use href="#arc" transform="rotate(180 12 12)"/><use href="#arc" transform="rotate(240 12 12)"/><use href="#arc" transform="rotate(300 12 12)"/></g></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10a8.3 8.3 0 1 0 0 5M20 4v6h-6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14.4A9.1 9.1 0 0 1 9.7 3.1a9.1 9.1 0 1 0 10.9 11.3Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2Q7 5 4 5v7q0 6 8 10 8-4 8-10V5q-3 0-8-3Z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></symbol>
+<symbol id="cmd" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+</defs></svg>
 
-<main class="wrap" id="top">
-  <section class="hero">
-    <h1>See your Claude and ChatGPT limits in the Mac menu bar.</h1>
-    <p class="lead">Miarka shows how much of your session and weekly limits you have used. Click it to see when each one resets.</p>
-    <div class="actions">
-      <a class="button" href="#install">Install it</a>
-      <a href="https://github.com/ui-d/miarka">View the source on GitHub</a>
-    </div>
-    <p class="muted">Free and open source. macOS 14 or later. Works with Claude Code and the Codex CLI. An unofficial app, not affiliated with Anthropic or OpenAI.</p>
-
-    <figure>
-      <div role="img" aria-label="Example menu bar text: 5h 27, 7d 69, Fable 52, then G 14, 7. The open dropdown lists Claude limits (session 27%, weekly for all models 69%, weekly for Fable 52%) and GPT limits on the Plus plan (session 14%, weekly 7%), each with a progress bar and a reset time.">
-        <div aria-hidden="true">
-          <div class="menubar">5h 27 · 7d 69 · Fable 52 | G 14 · 7</div>
-          <div class="panel">
-            <p class="title">Claude limits</p>
-            <div class="row"><div><span>Session (5h)</span><b>27%</b></div><progress max="100" value="27"></progress><small>resets in 3h 52m</small></div>
-            <div class="row"><div><span>Weekly · all models</span><b>69%</b></div><progress max="100" value="69"></progress><small>resets in 13h 52m</small></div>
-            <div class="row"><div><span>Weekly · Fable</span><b>52%</b></div><progress max="100" value="52"></progress><small>resets in 13h 52m</small></div>
-            <hr>
-            <p class="title">GPT limits <small class="muted">Plus</small></p>
-            <div class="row"><div><span>Session (5h)</span><b>14%</b></div><progress max="100" value="14"></progress><small>resets in 4h 51m</small></div>
-            <div class="row"><div><span>Weekly · all models</span><b>7%</b></div><progress max="100" value="7"></progress><small>resets in 6d 8h</small></div>
-          </div>
-        </div>
-      </div>
-      <figcaption>An illustration of the app with example numbers.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Know before you hit the limit</h2>
-    <p>Claude Code and Codex both tell you your usage, but only when you stop and ask with <code>/usage</code> or <code>/status</code>. It is easy to start a long task without knowing that the session is nearly used up.</p>
-    <p>With the numbers always in view, you can decide earlier: start the big refactor now, wait for the reset, or move the work to the other assistant.</p>
-  </section>
-
-  <section id="features">
-    <h2>What it shows</h2>
-    <h3>Every limit on your plan</h3>
-    <p>The 5-hour session, the weekly limit, and a separate weekly limit for a specific model. You see the ones your plan has.</p>
-    <h3>When each limit resets</h3>
-    <p>The dropdown counts down to every reset, so you know whether to wait an hour or plan around the week.</p>
-    <h3>Claude and ChatGPT together</h3>
-    <p>Signed in to both? They share one short line that is meant to fit beside the notch. Signed in to one? You only see that one.</p>
-    <h3>A warning you can spot</h3>
-    <p>In the dropdown, a bar turns orange at 75% and red at 90%.</p>
-    <h3>Fresh numbers</h3>
-    <p>Usage updates every 2 minutes and each time you open the dropdown. You can also refresh by hand and have the app start when you log in.</p>
-
-    <h3>How to read the menu bar</h3>
-    <p>All numbers are the percentage you have <strong>used</strong>, not what is left. Take <code>5h 27 · 7d 69 · Fable 52 | G 14 · 7</code>:</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th scope="col">Text</th><th scope="col">Meaning</th></tr></thead>
-        <tbody>
-          <tr><td><code>5h 27</code></td><td>27% of your Claude 5-hour session</td></tr>
-          <tr><td><code>7d 69</code></td><td>69% of your Claude weekly limit</td></tr>
-          <tr><td><code>Fable 52</code></td><td>52% of the weekly limit for one model</td></tr>
-          <tr><td><code>G 14 · 7</code></td><td>14% of your ChatGPT session and 7% of its weekly limit</td></tr>
-          <tr><td><code>G 7d 1</code></td><td>1% of your ChatGPT weekly limit, on a plan that has no session limit</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="privacy">
-    <h2>What it does with your login</h2>
-    <p>The app uses the logins that Claude Code and the Codex CLI already keep on your Mac. There is no new account and no password or API key to enter.</p>
-    <ul>
-      <li><strong>Claude:</strong> it reads the Claude Code login from your Keychain and sends it only to <code>api.anthropic.com</code>.</li>
-      <li><strong>ChatGPT:</strong> it reads the Codex login from <code>~/.codex/auth.json</code> and sends it only to <code>chatgpt.com</code>.</li>
-      <li><strong>Read-only:</strong> the app never changes either login itself. Claude Code and Codex renew their own.</li>
-      <li><strong>No tracking:</strong> there are no analytics, and your usage is not sent anywhere else.</li>
-    </ul>
-    <h3>It can use a little of your Claude quota</h3>
-    <p>A Claude Code login expires after about 8 hours, and Claude Code only renews it when it runs a prompt. If yours has expired, the app asks Claude Code to run one very short Haiku prompt, at most once every 15 minutes. If you use Claude Code regularly, this rarely happens.</p>
-  </section>
-
-  <section id="install">
-    <h2>Install</h2>
-    <p>You build the app on your own Mac. There is no ready-made download yet.</p>
-    <h3>You need</h3>
-    <ul>
-      <li>macOS 14 or later</li>
-      <li>Xcode or the Swift toolchain (Swift 5.10 or later)</li>
-      <li><a href="https://claude.com/claude-code">Claude Code</a> signed in with a Claude subscription, the <a href="https://github.com/openai/codex">Codex CLI</a> signed in with a ChatGPT plan, or both</li>
-    </ul>
-    <h3>Run this in Terminal</h3>
-    <pre tabindex="0"><code>git clone https://github.com/ui-d/miarka.git
+<div class="sky" id="home"><div class="wrap">
+<header><a class="brand" href="#home"><svg><use href="#logo"/></svg>Miarka</a><nav id="nav"><a href="#features">Features</a><a href="#demo">Try it</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav><div class="tools"><button id="theme" class="icon" title="Switch to night mode" aria-label="Switch to night mode"><svg class="line"><use href="#moon"/></svg></button><a class="btn" href="https://github.com/ui-d/miarka"><svg><use href="#git"/></svg>GitHub</a><button class="icon" id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="line" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
+<div class="hero"><div class="intro"><h1>Your AI limits,<em>at a glance.</em></h1>
+<p>Track Claude and ChatGPT usage and see when your limits reset, right from your Mac menu bar.</p>
+<div class="actions"><a class="btn dark" href="#install"><svg><use href="#apple"/></svg>Install Miarka</a><a class="btn demoLink" href="#demo"><svg viewBox="0 0 20 20"><path d="M5 4q0-2 2-1l10 6q1.5 1 0 2L7 17q-2 1-2-1Z"/></svg>Try the demo</a></div>
+<div class="meta">Free &amp; open source <i></i> macOS 14+</div></div>
+<div class="demo" aria-label="Interactive example with simulated usage">
+<div class="bar"><svg class="optional"><use href="#apple"/></svg><button id="toggle" aria-expanded="true" aria-controls="panel"><svg><use href="#logo"/></svg><span id="values">5h 27 · 7d 69<span class="model"> · Fable 52</span> | G 14 · 7</span></button>
+<svg class="battery" viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="3" y="3" width="15" height="8" rx="1"/><path d="M24 5q3 2 0 4"/></svg>
+<svg viewBox="0 0 20 20"><path d="M2 7Q10 0 18 7M5 10Q10 5.5 15 10M8 13Q10 11 12 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="16" r="1.3"/></svg>
+<svg class="optional" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="8" cy="8" r="5.6"/><path d="M12 12l6 6"/></g></svg>
+<svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="6.5" rx="3.25"/><rect x="2" y="11" width="16" height="6.5" rx="3.25"/><g fill="white"><circle cx="5.6" cy="5.2" r="2"/><circle cx="14.4" cy="14.2" r="2"/></g></svg><time>9:41 AM</time></div>
+<div id="panel" class="popover"><div class="providers"><svg><use href="#claude"/></svg>Claude<span>Pro</span></div><div id="claudeRows"></div><hr>
+<div class="providers"><svg><use href="#gpt"/></svg>ChatGPT<span>Plus</span></div><div id="gptRows"></div><hr>
+<div class="row bottom"><span>Sample usage</span><button id="refreshDemo"><svg><use href="#refresh"/></svg>Refresh</button></div></div>
+<div hidden id="hint" class="demoHint">Click the numbers to see reset times.</div>
+</div></div></div></div>
+<main><section id="features"><div class="wrap">
+<div class="features">
+<div><svg viewBox="0 0 24 24" fill="none"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h2m2 0h2"/></g></svg><h3>Two providers, one glance</h3><p>Compare session and weekly usage for Claude and ChatGPT. Miarka hides providers you haven’t signed in to.</p></div>
+<div><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M12 5v7l4 2"/></g></svg><h3>Reset countdowns</h3><p>Click the numbers to see how long until each limit resets. Usage refreshes every two minutes and whenever you open the menu.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M3 19V9m6 10V5m6 14v-7m6 7V3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><h3>Early warnings</h3><p>Bars turn orange at 75% and red at 90%. See when you’re close to a limit before you start a long task.</p></div>
+</div>
+</div></section><div class="wrap">
+<section id="demo">
+<div class="simLayout">
+<div class="simIntro"><p class="eyebrow">Interactive demo</p>
+<h2>Know when <br>to <em>switch.</em></h2>
+<p>About to start a big refactor? Compare both five-hour sessions before choosing where to run it.</p>
+<p>Try a scenario or adjust the sliders. These examples use simulated data.</p>
+<div class="presets" role="group" aria-label="Example scenarios"><button>Fresh start</button><button>Busy afternoon</button><button>Near the limit</button></div>
+</div>
+<div class="sim">
+<div class="row"><strong>Session usage</strong><button class="reset" id="restart"><svg><use href="#refresh"/></svg>Reset</button></div>
+<div id="gauges"></div>
+<div class="insight" aria-live="polite"><svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg><span id="feedback"></span></div>
+</div>
+</div>
+<div class="guide"><div><h3>Read the menu bar</h3><p>The numbers show how much you’ve used. Select a reading to decode it.</p></div><div><div class="tabs" role="group" aria-label="Menu bar readings"><button>5h 27</button><button>7d 69</button><button>Fable 52</button><button>G 14 · 7</button><button>G 7d 1</button></div><output id="meaning"></output></div></div>
+</section>
+</div><div class="privacyBg"><section id="privacy" class="wrap"><div class="split"><div><p class="eyebrow">Privacy</p><h2>Your Mac. <br><em>Your logins.</em></h2><p>No extra account, password or API key. Miarka reads the logins already on your Mac.</p>
+<div class="source"><a href="https://github.com/ui-d/miarka"><svg><use href="#git"/></svg>Inspect the source on GitHub</a></div></div>
+<div class="map"><div class="row"><strong>Login paths</strong><svg class="line"><use href="#shield"/></svg></div>
+<div class="path"><span><svg><use href="#claude"/></svg>Claude Code<small>macOS Keychain</small></span><i></i><code>api.anthropic.com</code></div>
+<div class="path"><span><svg><use href="#gpt"/></svg>Codex CLI<small>~/.codex/auth.json</small></span><i></i><code>chatgpt.com</code></div>
+</div></div>
+<div class="privacyDetails"><details><summary>Where do my credentials go?</summary><p>Miarka reads the Claude Code login from Keychain and sends it only to api.anthropic.com. It reads the Codex login from <code>~/.codex/auth.json</code> and sends it only to chatgpt.com.</p></details>
+<details><summary>Does Miarka track me?</summary><p>There are no analytics. Miarka doesn’t send usage data anywhere else or modify your logins. Claude Code and Codex handle renewals.</p></details>
+<details><summary>Can it use my Claude quota?</summary><p>Yes. Claude Code logins expire after about eight hours. If yours expires, Miarka asks Claude Code to run a short Haiku prompt to renew it, at most once every 15 minutes. This uses a small amount of quota.</p></details></div></section></div><div class="wrap">
+<section class="split" id="install"><div><p class="eyebrow">Installation</p><h2>Set up <em>Miarka.</em></h2><p>Build from source on macOS 14 or later with Xcode or Swift 5.10+. There’s no prebuilt download yet.</p><p>Sign in to <a href="https://claude.com/product/claude-code">Claude Code</a>, the <a href="https://github.com/openai/codex">Codex CLI</a>, or both with your subscription. Then run these commands in Terminal.</p>
+<div class="installTabs" role="group" aria-label="Installation style"><button aria-pressed="true">All commands</button><button aria-pressed="false">Step by step</button></div></div>
+<div style="min-width:0"><div class="terminal"><div class="row"><span class="termTitle"><svg class="line"><use href="#cmd"/></svg>Terminal</span><button id="copy"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></g></svg><span>Copy commands</span></button></div>
+<div hidden id="instruction"></div><pre id="commands">git clone https://github.com/ui-d/miarka.git
 cd miarka
 ./scripts/build-app.sh
 cp -R "build/Miarka.app" /Applications/
-open "/Applications/Miarka.app"</code></pre>
-    <p>The numbers appear in your menu bar. Click them and tick “Launch at login” to keep the app running after a restart.</p>
-    <h3>Prefer the command line?</h3>
-    <p>Print your limits once and exit:</p>
-    <pre tabindex="0"><code>"/Applications/Miarka.app/Contents/MacOS/ClaudeLimit" --print</code></pre>
-  </section>
-
-  <section id="faq">
-    <h2>Questions</h2>
-    <h3>Is it free?</h3>
-    <p>Yes. It is open source under the MIT license.</p>
-    <h3>What does “Miarka” mean?</h3>
-    <p>It is Polish for a measure or a gauge. When Poles say <span lang="pl">“przebrała się miarka”</span>, they mean that the limit has been reached.</p>
-    <h3>Is this an official app?</h3>
-    <p>No. It is not affiliated with or endorsed by Anthropic or OpenAI. It relies on undocumented endpoints, the ones behind the usage screens in Claude Code and Codex, so an update on their side could break it.</p>
-    <h3>Do I need both Claude and ChatGPT?</h3>
-    <p>No, either one is enough. The app hides the one you are not signed in to.</p>
-    <h3>Which ChatGPT limits does it show?</h3>
-    <p>The limits Codex reports for your ChatGPT plan, the same ones behind <code>/status</code> in the Codex CLI.</p>
-    <h3>Does it work with API keys?</h3>
-    <p>No. It shows subscription limits only, not pay-as-you-go API usage.</p>
-    <h3>Why does it ask me to run <code>codex</code>?</h3>
-    <p>Your Codex login has expired. Run <code>codex</code> once in Terminal to renew it, and the numbers come back.</p>
-    <h3>Is there a Windows or Linux version?</h3>
-    <p>No, it is a Mac app.</p>
-  </section>
-
-  <section>
-    <h2>Put your limits where you can see them</h2>
-    <p>Install it with a few Terminal commands, or read the source first.</p>
-    <div class="actions">
-      <a class="button" href="#install">Install it</a>
-      <a href="https://github.com/ui-d/miarka">View the source on GitHub</a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    Miarka is <a href="https://github.com/ui-d/miarka/blob/main/LICENSE">MIT licensed</a>. Found a problem? <a href="https://github.com/ui-d/miarka/issues">Open an issue</a>. Claude is a trademark of Anthropic. ChatGPT and Codex are products of OpenAI.
-  </div>
-</footer>
-</body>
-</html>
+open "/Applications/Miarka.app"</pre><div hidden id="steps"><button id="prev">Previous</button><span id="count"></span><button id="next">Next step</button></div></div>
+<p>Click the numbers in your menu bar and select “Launch at login” to start Miarka automatically.</p>
+<details><summary>Print usage in Terminal</summary><pre>"/Applications/Miarka.app/Contents/MacOS/ClaudeLimit" --print</pre></details></div></section>
+<section id="faq" class="split"><div><p class="eyebrow">FAQ</p><h2>Common <br><em>questions.</em></h2><button class="expand" id="expand">Expand all</button></div><div>
+<details><summary>Is Miarka free?</summary><p>Yes. The app is open source under the MIT license. Your provider subscription is separate.</p></details>
+<details><summary>Do I need both subscriptions?</summary><p>No. Either one works on its own. For ChatGPT, Miarka displays the same limits as /status in Codex, including weekly-only plans.</p></details>
+<details><summary>Does it work with API keys?</summary><p>Miarka tracks subscription limits only. Pay-as-you-go API usage isn’t included.</p></details>
+<details><summary>Why does it ask me to run codex?</summary><p>Your Codex login expired. Run <code>codex</code> once in Terminal to renew it.</p></details>
+<details><summary>Is Miarka an official app?</summary><p>No. Miarka is independent of Anthropic and OpenAI. It relies on undocumented usage endpoints that may change.</p></details>
+<details><summary>Does it run on Windows or Linux?</summary><p>Miarka is available only for macOS 14 and later.</p></details>
+<details><summary>What does “Miarka” mean?</summary><p>It’s Polish for a measure or gauge. “Przebrała się miarka” means the limit has been reached.</p></details>
+</div></section>
+</div></main>
+<div class="end"><h2>Ready for your<br>next <em>session?</em></h2><div class="actions"><a class="btn dark" href="#install"><svg><use href="#apple"/></svg>Install Miarka</a><a class="btn" href="https://github.com/ui-d/miarka"><svg><use href="#git"/></svg>View source</a></div></div>
+<div class="foot"><footer class="wrap"><a href="#home" class="brand"><svg><use href="#logo"/></svg>Miarka</a><span>Independent Mac app · MIT licensed</span><a href="https://github.com/ui-d/miarka/issues">Report an issue</a><a href="#home">Back to top</a></footer>
+</div>
+<script src="main.js"></script>
+</body></html>
