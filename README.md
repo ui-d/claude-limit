@@ -64,9 +64,9 @@ Print the limits once and exit:
 ```
 Menu bar: 5h 27 · 7d 69 | G 14 · 7
 Claude · Session (5h): 27% (resets in 3h 52m)
-Claude · Weekly · all models: 69% (resets in 13h 52m)
+Claude · Weekly · All models: 69% (resets in 13h 52m)
 GPT · Session (5h): 14% (resets in 4h 51m)
-GPT · Weekly · all models: 7% (resets in 6d 8h)
+GPT · Weekly · All models: 7% (resets in 6d 8h)
 ```
 
 ## Development
@@ -77,7 +77,8 @@ swift test              # unit tests (Swift Testing)
 ```
 
 - `Sources/ClaudeLimitCore` — parsing and formatting, no I/O, fully unit tested
-- `Sources/ClaudeLimit` — Keychain read, network call, SwiftUI menu bar UI
+- `Sources/ClaudeLimit` — Keychain read, network call, SwiftUI menu bar UI (`Theme.swift` holds the colours shared with the website)
+- `Resources/AppIcon.icns` — the app icon, rendered from `docs/icon.svg`
 
 ## License
 

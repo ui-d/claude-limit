@@ -45,7 +45,7 @@ struct CodexUsageParserTests {
         let weekly = usage.limits[1]
         #expect(weekly.kind == LimitKind.weeklyAll)
         #expect(weekly.percent == 6)
-        #expect(weekly.label == "Weekly · all models")
+        #expect(weekly.label == "Weekly · All models")
     }
 
     @Test("Parses additional per-model limits and marks reached ones critical")
@@ -82,7 +82,7 @@ struct CodexUsageParserTests {
         let usage = try CodexUsageParser.parse(Data(json.utf8), now: Self.now)
 
         #expect(usage.limits.map(\.kind) == [LimitKind.weeklyAll])
-        #expect(usage.limits.map(\.label) == ["Weekly · all models"])
+        #expect(usage.limits.map(\.label) == ["Weekly · All models"])
     }
 
     @Test("A response without any window is an error")

@@ -71,6 +71,15 @@ struct UsageFormatterTests {
         #expect(UsageFormatter.durationLabel(seconds) == expected)
     }
 
+    private static let levelCases: [(Double, UsageLevel)] = [
+        (0, .normal), (74, .normal), (74.6, .warning), (75, .warning), (89, .warning), (90, .critical), (120, .critical),
+    ]
+
+    @Test("Warning level matches the rounded percentage on screen", arguments: levelCases)
+    func usageLevel(percent: Double, expected: UsageLevel) {
+        #expect(UsageLevel(percent: percent) == expected)
+    }
+
     private static let resetCases:[(TimeInterval, String)] = [
         (2_700, "resets in 45m"),
         (14_160, "resets in 3h 56m"),

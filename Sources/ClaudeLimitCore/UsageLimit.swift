@@ -31,9 +31,29 @@ public struct UsageLimit: Equatable, Identifiable, Sendable {
     public var label: String {
         switch kind {
         case LimitKind.session: return "Session (\(windowSeconds.map(UsageFormatter.durationLabel) ?? "5h"))"
-        case LimitKind.weeklyAll: return "Weekly · all models"
+        case LimitKind.weeklyAll: return "Weekly · All models"
         case LimitKind.weeklyScoped: return "Weekly · \(scopeName ?? "model")"
         default: return kind.replacingOccurrences(of: "_", with: " ").capitalized
+        }
+    }
+}
+
+/// How close a limit is to running out; decides the colour of its bar.
+public enum UsageLevel: Equatable, Sendable {
+    case normal, warning, critical
+
+    private static let warningThreshold = 75.0
+    private static let criticalThreshold = 90.0
+
+    /// Compares the rounded value, so the colour always agrees with the number on screen.
+    public init(percent: Double) {
+        let shown = percent.rounded()
+        if shown >= Self.criticalThreshold {
+            self = .critical
+        } else if shown >= Self.warningThreshold {
+            self = .warning
+        } else {
+            self = .normal
         }
     }
 }

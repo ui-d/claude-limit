@@ -7,6 +7,7 @@ struct ClaudeLimitApp: App {
         MenuBarExtra {
             UsagePanel(store: store)
         } label: {
+            Image(nsImage: BrandMark.menuBar)
             Text(store.menuBarTitle).monospacedDigit()
         }
         .menuBarExtraStyle(.window)

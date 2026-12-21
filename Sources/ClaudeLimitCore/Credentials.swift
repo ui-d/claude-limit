@@ -7,6 +7,8 @@ public struct Credentials: Equatable, Sendable {
 
     public let accessToken: String
     public let expiresAt: Date
+    /// The subscription as Claude Code stores it, ready to show: "Pro", "Max"…
+    public let planName: String?
 
     public func isExpired(at now: Date) -> Bool {
         now.addingTimeInterval(Self.expiryMargin) >= expiresAt
@@ -25,7 +27,8 @@ public enum CredentialsParser {
         }
         return Credentials(
             accessToken: login.accessToken,
-            expiresAt: Date(timeIntervalSince1970: login.expiresAt / 1000)
+            expiresAt: Date(timeIntervalSince1970: login.expiresAt / 1000),
+            planName: login.subscriptionType?.capitalized
         )
     }
 }
@@ -36,5 +39,6 @@ private struct StoredCredentials: Decodable {
     struct Login: Decodable {
         let accessToken: String
         let expiresAt: Double
+        let subscriptionType: String?
     }
 }

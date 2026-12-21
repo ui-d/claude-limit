@@ -3,46 +3,65 @@ import ServiceManagement
 import SwiftUI
 
 struct UsagePanel: View {
+    private static let width: CGFloat = 330
+
     @ObservedObject var store: UsageStore
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var launchAtLoginError: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 16) {
             if store.showsClaude {
-                ProviderSection(title: "Claude", usage: store.claude)
+                ProviderSection(title: "Claude", mark: BrandMark.claude, usage: store.claude)
             }
             if store.showsClaude && store.showsGPT {
-                Divider()
+                PanelDivider()
             }
             if store.showsGPT {
-                ProviderSection(title: "GPT", usage: store.gpt)
+                ProviderSection(title: "ChatGPT", mark: BrandMark.chatGPT, usage: store.gpt)
             }
+            PanelDivider()
+            footer
+        }
+        .font(.system(size: 13))
+        .foregroundStyle(Theme.text)
+        .tint(Theme.accent)
+        .padding(EdgeInsets(top: 20, leading: 22, bottom: 14, trailing: 22))
+        .frame(width: Self.width)
+        .background(Theme.panel)
+        .task { await store.refresh() }
+    }
 
-            Divider()
-
-            Toggle("Launch at login", isOn: $launchAtLogin)
-                .toggleStyle(.checkbox)
-                .onChange(of: launchAtLogin) { _, enabled in setLaunchAtLogin(enabled) }
+    private var footer: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Toggle("Launch at login", isOn: $launchAtLogin)
+                    .toggleStyle(.checkbox)
+                    .onChange(of: launchAtLogin) { _, enabled in setLaunchAtLogin(enabled) }
+                Spacer()
+                Button("Quit") { NSApplication.shared.terminate(nil) }
+                    .buttonStyle(PanelButtonStyle())
+            }
             if let launchAtLoginError {
-                Text(launchAtLoginError).font(.caption).foregroundStyle(.orange)
+                Text(launchAtLoginError)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Theme.warningText)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-
             HStack {
                 if let updated = store.lastUpdated {
                     Text("Updated \(updated.formatted(date: .omitted, time: .shortened))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button("Refresh") { Task { await store.refresh() } }
-                    .disabled(store.isLoading)
-                Button("Quit") { NSApplication.shared.terminate(nil) }
+                Button { Task { await store.refresh() } } label: {
+                    Label("Refresh", systemImage: "arrow.clockwise")
+                }
+                .buttonStyle(PanelButtonStyle())
+                .disabled(store.isLoading)
             }
         }
-        .padding(14)
-        .frame(width: 280)
-        .task { await store.refresh() }
+        .font(.system(size: 12))
+        .foregroundStyle(Theme.secondaryText)
     }
 
     private func setLaunchAtLogin(_ enabled: Bool) {
@@ -59,68 +78,34 @@ struct UsagePanel: View {
     }
 }
 
-private struct ProviderSection: View {
-    let title: String
-    let usage: ProviderUsage
-
+private struct PanelDivider: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(title) limits").font(.headline)
-                if let plan = usage.planName {
-                    Text(plan).font(.caption).foregroundStyle(.secondary)
-                }
-            }
-
-            if usage.limits.isEmpty {
-                Text(usage.errorMessage ?? "Loading…")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                TimelineView(.periodic(from: .now, by: 30)) { context in
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(usage.limits) { limit in
-                            LimitRow(limit: limit, now: context.date)
-                        }
-                    }
-                }
-                if let error = usage.errorMessage {
-                    Label(error, systemImage: "exclamationmark.triangle")
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-        }
+        Rectangle().fill(Theme.divider).frame(height: 1).accessibilityHidden(true)
     }
 }
 
-private struct LimitRow: View {
-    private static let warningThreshold = 75.0
-    private static let criticalThreshold = 90.0
+/// Plain text button that shows a soft rounded background on hover, lined up with the panel's right edge.
+private struct PanelButtonStyle: ButtonStyle {
+    private static let inset: CGFloat = 7
 
-    let limit: UsageLimit
-    let now: Date
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(limit.label)
-                Spacer()
-                Text(UsageFormatter.percentText(limit.percent)).monospacedDigit().bold()
-            }
-            ProgressView(value: min(max(limit.percent, 0), 100), total: 100)
-                .tint(tint)
-            Text(UsageFormatter.resetDescription(limit.resetsAt, now: now))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
+    func makeBody(configuration: Configuration) -> some View {
+        HoverLabel(configuration: configuration).padding(.trailing, -Self.inset)
     }
 
-    private var tint: Color {
-        if limit.percent >= Self.criticalThreshold { return .red }
-        if limit.percent >= Self.warningThreshold { return .orange }
-        return .accentColor
+    private struct HoverLabel: View {
+        let configuration: Configuration
+        @State private var isHovered = false
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            configuration.label
+                .labelStyle(.titleAndIcon)
+                .padding(.horizontal, PanelButtonStyle.inset)
+                .padding(.vertical, 3)
+                .background(isHovered && isEnabled ? Theme.hover : .clear, in: RoundedRectangle(cornerRadius: 6))
+                .contentShape(Rectangle())
+                .opacity(!isEnabled ? 0.5 : configuration.isPressed ? 0.7 : 1)
+                .onHover { isHovered = $0 }
+        }
     }
 }

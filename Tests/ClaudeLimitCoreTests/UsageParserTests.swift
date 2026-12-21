@@ -28,7 +28,7 @@ struct UsageParserTests {
         #expect(limits[0].kind == "session")
         #expect(limits[0].percent == 24)
         #expect(limits[0].label == "Session (5h)")
-        #expect(limits[1].label == "Weekly · all models")
+        #expect(limits[1].label == "Weekly · All models")
         #expect(limits[2].label == "Weekly · Fable")
         #expect(limits[2].severity == "warning")
     }
@@ -73,8 +73,15 @@ struct UsageParserTests {
 
         #expect(credentials.accessToken == "tok-123")
         #expect(credentials.expiresAt == expiry)
+        #expect(credentials.planName == "Pro")
         #expect(credentials.isExpired(at: expiry.addingTimeInterval(-30)))
         #expect(!credentials.isExpired(at: expiry.addingTimeInterval(-3600)))
+    }
+
+    @Test("A login without a plan still parses")
+    func parsesCredentialsWithoutPlan() throws {
+        let json = #"{"claudeAiOauth": {"accessToken": "tok-123", "expiresAt": 1795348800000}}"#
+        #expect(try CredentialsParser.parse(Data(json.utf8)).planName == nil)
     }
 
     @Test("Credentials without a Claude login are rejected")

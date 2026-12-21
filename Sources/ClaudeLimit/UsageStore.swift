@@ -76,7 +76,7 @@ final class UsageStore: ObservableObject {
 
     private func refreshedClaude() async -> ProviderUsage {
         do {
-            return ProviderUsage(limits: try await fetchClaudeLimits())
+            return try await fetchClaudeUsage()
         } catch {
             Self.logger.error("Claude refresh failed: \(String(describing: error), privacy: .public)")
             let notConfigured = (error as? CredentialStoreError) == .notLoggedIn
@@ -95,15 +95,17 @@ final class UsageStore: ObservableObject {
         }
     }
 
-    private func fetchClaudeLimits() async throws -> [UsageLimit] {
+    private func fetchClaudeUsage() async throws -> ProviderUsage {
         let stored = try await CredentialStore.load()
         let credentials = stored.isExpired(at: Date()) ? try await renewedCredentials() : stored
 
         do {
-            return try await UsageClient.fetch(accessToken: credentials.accessToken)
+            let limits = try await UsageClient.fetch(accessToken: credentials.accessToken)
+            return ProviderUsage(limits: limits, planName: credentials.planName)
         } catch UsageClientError.unauthorized {
             let renewed = try await renewedCredentials()
-            return try await UsageClient.fetch(accessToken: renewed.accessToken)
+            let limits = try await UsageClient.fetch(accessToken: renewed.accessToken)
+            return ProviderUsage(limits: limits, planName: renewed.planName)
         }
     }
 
