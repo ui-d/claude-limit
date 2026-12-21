@@ -72,6 +72,19 @@ struct CodexUsageParserTests {
         #expect(usage.limits[0].resetsAt == Self.now.addingTimeInterval(600))
     }
 
+    @Test("A plan with only a 7-day primary window reports it as the weekly limit")
+    func parsesWeeklyOnlyPlan() throws {
+        let json = """
+        {"plan_type": "prolite", "rate_limit": {"allowed": true, "limit_reached": false,
+          "primary_window": {"used_percent": 1, "limit_window_seconds": 604800, "reset_at": 1798409475},
+          "secondary_window": null}, "additional_rate_limits": null}
+        """
+        let usage = try CodexUsageParser.parse(Data(json.utf8), now: Self.now)
+
+        #expect(usage.limits.map(\.kind) == [LimitKind.weeklyAll])
+        #expect(usage.limits.map(\.label) == ["Weekly · all models"])
+    }
+
     @Test("A response without any window is an error")
     func rejectsEmptyResponse() {
         let json = #"{"plan_type": "free", "rate_limit": null}"#

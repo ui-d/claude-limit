@@ -13,7 +13,8 @@ public enum UsageFormatter {
 
     /// Menu bar text for both subscriptions. With one signed in, that one in full
     /// ("5h 24% · 7d 53%" or "GPT 5h 10% · 7d 6%"). With both, a compact form that fits
-    /// next to the notch: "5h 24 · 7d 53 · Fable 44 | G 10 · 6" (GPT session · weekly).
+    /// next to the notch: "5h 24 · 7d 53 · Fable 44 | G 10 · 6" (GPT session · weekly),
+    /// or "G 7d 1" when the GPT plan has only one of the two.
     public static func menuBarTitle(claude: [UsageLimit], gpt: [UsageLimit]) -> String {
         switch (claude.isEmpty, gpt.isEmpty) {
         case (true, true): return placeholderTitle
@@ -23,9 +24,10 @@ public enum UsageFormatter {
             let claudePart = claude.compactMap { limit in
                 shortLabel(limit).map { "\($0) \(number(limit.percent))" }
             }
-            let gptPart = gpt
-                .filter { $0.kind == LimitKind.session || $0.kind == LimitKind.weeklyAll }
-                .map { number($0.percent) }
+            let gptMain = gpt.filter { $0.kind == LimitKind.session || $0.kind == LimitKind.weeklyAll }
+            let gptPart = gptMain.count == 1
+                ? gptMain.compactMap { limit in shortLabel(limit).map { "\($0) \(number(limit.percent))" } }
+                : gptMain.map { number($0.percent) }
             let sides = [claudePart.joined(separator: " · "), gptPart.isEmpty ? "" : "G " + gptPart.joined(separator: " · ")]
             return sides.filter { !$0.isEmpty }.joined(separator: " | ")
         }

@@ -7,9 +7,12 @@ public struct CodexUsage: Equatable, Sendable {
 }
 
 /// Parses the response of `GET https://chatgpt.com/backend-api/wham/usage`, the endpoint behind
-/// `/status` in the Codex CLI. The primary window is the short (5h) limit, the secondary the weekly one;
+/// `/status` in the Codex CLI. The primary window is the short (5h) limit and the secondary the
+/// weekly one, except on plans with only a weekly limit, which arrives as the primary window;
 /// `additional_rate_limits` carries per-model limits.
 public enum CodexUsageParser {
+    private static let weekSeconds = 604_800
+
     public static func parse(_ data: Data, now: Date) throws -> CodexUsage {
         let response = try JSONDecoder().decode(CodexUsageResponse.self, from: data)
 
@@ -24,9 +27,13 @@ public enum CodexUsageParser {
 
     private static func mainLimits(_ status: RateLimitStatus, now: Date) -> [UsageLimit] {
         [
-            status.primaryWindow.map { limit(LimitKind.session, $0, status, scope: nil, now: now) },
+            status.primaryWindow.map { limit(primaryKind($0), $0, status, scope: nil, now: now) },
             status.secondaryWindow.map { limit(LimitKind.weeklyAll, $0, status, scope: nil, now: now) },
         ].compactMap { $0 }
+    }
+
+    private static func primaryKind(_ window: Window) -> String {
+        window.limitWindowSeconds == weekSeconds ? LimitKind.weeklyAll : LimitKind.session
     }
 
     /// A per-model limit is shown by its longest window, the one that decides whether the model is usable.

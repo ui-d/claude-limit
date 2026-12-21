@@ -39,6 +39,13 @@ struct UsageFormatterTests {
         #expect(UsageFormatter.menuBarTitle(claude: claude, gpt: gpt) == "5h 24 · 7d 53 · Fable 44 | G 10 · 6")
     }
 
+    @Test("Compact title names the window when GPT has only one limit")
+    func labelsLoneGPTLimit() {
+        let claude = [limit("session", 24)]
+        #expect(UsageFormatter.menuBarTitle(claude: claude, gpt: [limit("weekly_all", 1)]) == "5h 24 | G 7d 1")
+        #expect(UsageFormatter.menuBarTitle(claude: claude, gpt: [limit("session", 10)]) == "5h 24 | G 5h 10")
+    }
+
     @Test("Combined title with only one provider")
     func combinedTitleWithOneProvider() {
         let gpt = [limit("session", 10)]

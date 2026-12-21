@@ -2,7 +2,7 @@
 
 A tiny macOS menu bar app that shows your current Claude subscription limits, and your ChatGPT (GPT / Codex) limits too.
 
-The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% · Fable 52%`: how much you have used of your 5-hour session limit, your weekly limit, and any per-model weekly limit on your plan. With a ChatGPT plan signed in too, it switches to a compact form so it still fits beside the notch: `5h 27 · 7d 69 · Fable 52 | G 14 · 7`, where the numbers after `G` are your ChatGPT session and weekly usage in percent. Click it for every limit on each plan, when each one resets, a refresh button and a "Launch at login" switch.
+The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% · Fable 52%`: how much you have used of your 5-hour session limit, your weekly limit, and any per-model weekly limit on your plan. With a ChatGPT plan signed in too, it switches to a compact form so it still fits beside the notch: `5h 27 · 7d 69 · Fable 52 | G 14 · 7`, where the numbers after `G` are your ChatGPT session and weekly usage in percent (`G 7d 1` if your plan has only a weekly limit). Click it for every limit on each plan, when each one resets, a refresh button and a "Launch at login" switch.
 
 If only one of the two is signed in, the app shows just that one.
 
@@ -45,7 +45,7 @@ The token is only ever sent to `api.anthropic.com`. Nothing is stored or sent an
 
 1. It reads the Codex CLI login from `~/.codex/auth.json` (or `$CODEX_HOME/auth.json`), read-only.
 2. It calls `GET https://chatgpt.com/backend-api/wham/usage` with that token and your ChatGPT account id, the endpoint behind `/status` in Codex.
-3. The primary window is shown as the session limit, the secondary as the weekly one, plus any per-model limits.
+3. The primary window is shown as the session limit and the secondary as the weekly one, plus any per-model limits. Some plans have only a weekly limit; it is then shown as weekly.
 
 The ChatGPT token is only ever sent to `chatgpt.com`. The app never refreshes it: the Codex CLI renews its own login whenever you use it (its token lasts several days). If it has expired, the dropdown asks you to run `codex` once.
 
