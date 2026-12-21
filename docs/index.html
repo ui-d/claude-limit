@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Limit: Claude and ChatGPT limits in your Mac menu bar</title>
+<title>Miarka: Claude and ChatGPT limits in your Mac menu bar</title>
 <meta name="description" content="A free, open-source macOS menu bar app that shows how much of your Claude and ChatGPT (Codex) plan limits you have used, and when they reset.">
-<link rel="canonical" href="https://ui-d.github.io/claude-limit/">
+<link rel="canonical" href="https://ui-d.github.io/miarka/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ui-d.github.io/claude-limit/">
-<meta property="og:title" content="Claude Limit: Claude and ChatGPT limits in your Mac menu bar">
+<meta property="og:url" content="https://ui-d.github.io/miarka/">
+<meta property="og:title" content="Miarka: Claude and ChatGPT limits in your Mac menu bar">
 <meta property="og:description" content="See how much of your Claude and ChatGPT (Codex) limits you have used, and when they reset. Free and open source.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a63e0'/%3E%3Cpath d='M7 12h18M7 20h18' stroke='white' stroke-opacity='.35' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M7 12h11M7 20h5' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -17,22 +17,22 @@
 <body>
 <header>
   <nav class="wrap" aria-label="Main">
-    <a class="name" href="#top">Claude Limit</a>
+    <a class="name" href="#top">Miarka</a>
     <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
-    <a href="https://github.com/ui-d/claude-limit">GitHub</a>
+    <a href="https://github.com/ui-d/miarka">GitHub</a>
   </nav>
 </header>
 
 <main class="wrap" id="top">
   <section class="hero">
     <h1>See your Claude and ChatGPT limits in the Mac menu bar.</h1>
-    <p class="lead">Claude Limit shows how much of your session and weekly limits you have used. Click it to see when each one resets.</p>
+    <p class="lead">Miarka shows how much of your session and weekly limits you have used. Click it to see when each one resets.</p>
     <div class="actions">
       <a class="button" href="#install">Install it</a>
-      <a href="https://github.com/ui-d/claude-limit">View the source on GitHub</a>
+      <a href="https://github.com/ui-d/miarka">View the source on GitHub</a>
     </div>
     <p class="muted">Free and open source. macOS 14 or later. Works with Claude Code and the Codex CLI. An unofficial app, not affiliated with Anthropic or OpenAI.</p>
 
@@ -113,21 +113,23 @@
       <li><a href="https://claude.com/claude-code">Claude Code</a> signed in with a Claude subscription, the <a href="https://github.com/openai/codex">Codex CLI</a> signed in with a ChatGPT plan, or both</li>
     </ul>
     <h3>Run this in Terminal</h3>
-    <pre tabindex="0"><code>git clone https://github.com/ui-d/claude-limit.git
-cd claude-limit
+    <pre tabindex="0"><code>git clone https://github.com/ui-d/miarka.git
+cd miarka
 ./scripts/build-app.sh
-cp -R "build/Claude Limit.app" /Applications/
-open "/Applications/Claude Limit.app"</code></pre>
+cp -R "build/Miarka.app" /Applications/
+open "/Applications/Miarka.app"</code></pre>
     <p>The numbers appear in your menu bar. Click them and tick “Launch at login” to keep the app running after a restart.</p>
     <h3>Prefer the command line?</h3>
     <p>Print your limits once and exit:</p>
-    <pre tabindex="0"><code>"/Applications/Claude Limit.app/Contents/MacOS/ClaudeLimit" --print</code></pre>
+    <pre tabindex="0"><code>"/Applications/Miarka.app/Contents/MacOS/ClaudeLimit" --print</code></pre>
   </section>
 
   <section id="faq">
     <h2>Questions</h2>
     <h3>Is it free?</h3>
     <p>Yes. It is open source under the MIT license.</p>
+    <h3>What does “Miarka” mean?</h3>
+    <p>It is Polish for a measure or a gauge. When Poles say <span lang="pl">“przebrała się miarka”</span>, they mean that the limit has been reached.</p>
     <h3>Is this an official app?</h3>
     <p>No. It is not affiliated with or endorsed by Anthropic or OpenAI. It relies on undocumented endpoints, the ones behind the usage screens in Claude Code and Codex, so an update on their side could break it.</p>
     <h3>Do I need both Claude and ChatGPT?</h3>
@@ -147,14 +149,14 @@ open "/Applications/Claude Limit.app"</code></pre>
     <p>Install it with a few Terminal commands, or read the source first.</p>
     <div class="actions">
       <a class="button" href="#install">Install it</a>
-      <a href="https://github.com/ui-d/claude-limit">View the source on GitHub</a>
+      <a href="https://github.com/ui-d/miarka">View the source on GitHub</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    Claude Limit is <a href="https://github.com/ui-d/claude-limit/blob/main/LICENSE">MIT licensed</a>. Found a problem? <a href="https://github.com/ui-d/claude-limit/issues">Open an issue</a>. Claude is a trademark of Anthropic. ChatGPT and Codex are products of OpenAI.
+    Miarka is <a href="https://github.com/ui-d/miarka/blob/main/LICENSE">MIT licensed</a>. Found a problem? <a href="https://github.com/ui-d/miarka/issues">Open an issue</a>. Claude is a trademark of Anthropic. ChatGPT and Codex are products of OpenAI.
   </div>
 </footer>
 </body>

@@ -1,10 +1,10 @@
 #!/bin/bash
-# Builds "Claude Limit.app" (a menu bar app, no Dock icon) into ./build.
+# Builds "Miarka.app" (a menu bar app, no Dock icon) into ./build.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-APP_NAME="Claude Limit"
+APP_NAME="Miarka"
 BUNDLE_ID="local.claudelimit.menubar"
 APP_DIR="build/${APP_NAME}.app"
 

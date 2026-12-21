@@ -1,4 +1,4 @@
-# Claude Limit
+# Miarka
 
 A tiny macOS menu bar app that shows your current Claude subscription limits, and your ChatGPT (GPT / Codex) limits too.
 
@@ -6,9 +6,11 @@ The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% ·
 
 If only one of the two is signed in, the app shows just that one.
 
-Website: https://ui-d.github.io/claude-limit/ (source in `docs/`)
+Website: https://ui-d.github.io/miarka/ (source in `docs/`)
 
 > Unofficial. Not affiliated with or endorsed by Anthropic or OpenAI. It relies on undocumented endpoints that can change or disappear at any time.
+
+The name is Polish for a measure or gauge. The app was called Claude Limit before; if you installed it under that name, quit and delete the old copy.
 
 ## Requirements
 
@@ -22,11 +24,11 @@ API-key billing is not covered for either.
 ## Install
 
 ```bash
-git clone https://github.com/ui-d/claude-limit.git
-cd claude-limit
+git clone https://github.com/ui-d/miarka.git
+cd miarka
 ./scripts/build-app.sh
-cp -R "build/Claude Limit.app" /Applications/
-open "/Applications/Claude Limit.app"
+cp -R "build/Miarka.app" /Applications/
+open "/Applications/Miarka.app"
 ```
 
 The app is ad-hoc signed and built on your own machine, so there is no download to trust and no Gatekeeper warning.
@@ -56,7 +58,7 @@ Claude Code's access token expires after about 8 hours, and the CLI only renews 
 Print the limits once and exit:
 
 ```bash
-"/Applications/Claude Limit.app/Contents/MacOS/ClaudeLimit" --print
+"/Applications/Miarka.app/Contents/MacOS/ClaudeLimit" --print
 ```
 
 ```
@@ -71,7 +73,7 @@ GPT · Weekly · all models: 7% (resets in 6d 8h)
 
 ```bash
 swift test              # unit tests (Swift Testing)
-./scripts/build-app.sh  # release build into build/Claude Limit.app
+./scripts/build-app.sh  # release build into build/Miarka.app
 ```
 
 - `Sources/ClaudeLimitCore` — parsing and formatting, no I/O, fully unit tested
