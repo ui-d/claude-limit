@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Limit: Claude and ChatGPT limits in your Mac menu bar</title>
+<meta name="description" content="A free, open-source macOS menu bar app that shows how much of your Claude and ChatGPT (Codex) plan limits you have used, and when they reset.">
+<link rel="canonical" href="https://ui-d.github.io/claude-limit/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ui-d.github.io/claude-limit/">
+<meta property="og:title" content="Claude Limit: Claude and ChatGPT limits in your Mac menu bar">
+<meta property="og:description" content="See how much of your Claude and ChatGPT (Codex) limits you have used, and when they reset. Free and open source.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a63e0'/%3E%3Cpath d='M7 12h18M7 20h18' stroke='white' stroke-opacity='.35' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M7 12h11M7 20h5' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#top">Claude Limit</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/ui-d/claude-limit">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>See your Claude and ChatGPT limits in the Mac menu bar.</h1>
+    <p class="lead">Claude Limit shows how much of your session and weekly limits you have used. Click it to see when each one resets.</p>
+    <div class="actions">
+      <a class="button" href="#install">Install it</a>
+      <a href="https://github.com/ui-d/claude-limit">View the source on GitHub</a>
+    </div>
+    <p class="muted">Free and open source. macOS 14 or later. Works with Claude Code and the Codex CLI. An unofficial app, not affiliated with Anthropic or OpenAI.</p>
+
+    <figure>
+      <div role="img" aria-label="Example menu bar text: 5h 27, 7d 69, Fable 52, then G 14, 7. The open dropdown lists Claude limits (session 27%, weekly for all models 69%, weekly for Fable 52%) and GPT limits on the Plus plan (session 14%, weekly 7%), each with a progress bar and a reset time.">
+        <div aria-hidden="true">
+          <div class="menubar">5h 27 · 7d 69 · Fable 52 | G 14 · 7</div>
+          <div class="panel">
+            <p class="title">Claude limits</p>
+            <div class="row"><div><span>Session (5h)</span><b>27%</b></div><progress max="100" value="27"></progress><small>resets in 3h 52m</small></div>
+            <div class="row"><div><span>Weekly · all models</span><b>69%</b></div><progress max="100" value="69"></progress><small>resets in 13h 52m</small></div>
+            <div class="row"><div><span>Weekly · Fable</span><b>52%</b></div><progress max="100" value="52"></progress><small>resets in 13h 52m</small></div>
+            <hr>
+            <p class="title">GPT limits <small class="muted">Plus</small></p>
+            <div class="row"><div><span>Session (5h)</span><b>14%</b></div><progress max="100" value="14"></progress><small>resets in 4h 51m</small></div>
+            <div class="row"><div><span>Weekly · all models</span><b>7%</b></div><progress max="100" value="7"></progress><small>resets in 6d 8h</small></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>An illustration of the app with example numbers.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Know before you hit the limit</h2>
+    <p>Claude Code and Codex both tell you your usage, but only when you stop and ask with <code>/usage</code> or <code>/status</code>. It is easy to start a long task without knowing that the session is nearly used up.</p>
+    <p>With the numbers always in view, you can decide earlier: start the big refactor now, wait for the reset, or move the work to the other assistant.</p>
+  </section>
+
+  <section id="features">
+    <h2>What it shows</h2>
+    <h3>Every limit on your plan</h3>
+    <p>The 5-hour session, the weekly limit, and a separate weekly limit for a specific model if your plan has one.</p>
+    <h3>When each limit resets</h3>
+    <p>The dropdown counts down to every reset, so you know whether to wait an hour or plan around the week.</p>
+    <h3>Claude and ChatGPT together</h3>
+    <p>Signed in to both? They share one short line that is meant to fit beside the notch. Signed in to one? You only see that one.</p>
+    <h3>A warning you can spot</h3>
+    <p>In the dropdown, a bar turns orange at 75% and red at 90%.</p>
+    <h3>Fresh numbers</h3>
+    <p>Usage updates every 2 minutes and each time you open the dropdown. You can also refresh by hand and have the app start when you log in.</p>
+
+    <h3>How to read the menu bar</h3>
+    <p>All numbers are the percentage you have <strong>used</strong>, not what is left. Take <code>5h 27 · 7d 69 · Fable 52 | G 14 · 7</code>:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Text</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>5h 27</code></td><td>27% of your Claude 5-hour session</td></tr>
+          <tr><td><code>7d 69</code></td><td>69% of your Claude weekly limit</td></tr>
+          <tr><td><code>Fable 52</code></td><td>52% of the weekly limit for one model</td></tr>
+          <tr><td><code>G 14 · 7</code></td><td>14% of your ChatGPT session and 7% of its weekly limit</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>What it does with your login</h2>
+    <p>The app uses the logins that Claude Code and the Codex CLI already keep on your Mac. There is no new account and no password or API key to enter.</p>
+    <ul>
+      <li><strong>Claude:</strong> it reads the Claude Code login from your Keychain and sends it only to <code>api.anthropic.com</code>.</li>
+      <li><strong>ChatGPT:</strong> it reads the Codex login from <code>~/.codex/auth.json</code> and sends it only to <code>chatgpt.com</code>.</li>
+      <li><strong>Read-only:</strong> the app never changes either login itself. Claude Code and Codex renew their own.</li>
+      <li><strong>No tracking:</strong> there are no analytics, and your usage is not sent anywhere else.</li>
+    </ul>
+    <h3>It can use a little of your Claude quota</h3>
+    <p>A Claude Code login expires after about 8 hours, and Claude Code only renews it when it runs a prompt. If yours has expired, the app asks Claude Code to run one very short Haiku prompt, at most once every 15 minutes. If you use Claude Code regularly, this rarely happens.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p>You build the app on your own Mac. There is no ready-made download yet.</p>
+    <h3>You need</h3>
+    <ul>
+      <li>macOS 14 or later</li>
+      <li>Xcode or the Swift toolchain (Swift 5.10 or later)</li>
+      <li><a href="https://claude.com/claude-code">Claude Code</a> signed in with a Claude subscription, the <a href="https://github.com/openai/codex">Codex CLI</a> signed in with a ChatGPT plan, or both</li>
+    </ul>
+    <h3>Run this in Terminal</h3>
+    <pre tabindex="0"><code>git clone https://github.com/ui-d/claude-limit.git
+cd claude-limit
+./scripts/build-app.sh
+cp -R "build/Claude Limit.app" /Applications/
+open "/Applications/Claude Limit.app"</code></pre>
+    <p>The numbers appear in your menu bar. Click them and tick “Launch at login” to keep the app running after a restart.</p>
+    <h3>Prefer the command line?</h3>
+    <p>Print your limits once and exit:</p>
+    <pre tabindex="0"><code>"/Applications/Claude Limit.app/Contents/MacOS/ClaudeLimit" --print</code></pre>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <h3>Is it free?</h3>
+    <p>Yes. It is open source under the MIT license.</p>
+    <h3>Is this an official app?</h3>
+    <p>No. It is not affiliated with or endorsed by Anthropic or OpenAI. It relies on undocumented endpoints, the ones behind the usage screens in Claude Code and Codex, so an update on their side could break it.</p>
+    <h3>Do I need both Claude and ChatGPT?</h3>
+    <p>No, either one is enough. The app hides the one you are not signed in to.</p>
+    <h3>Which ChatGPT limits does it show?</h3>
+    <p>The limits Codex reports for your ChatGPT plan, the same ones behind <code>/status</code> in the Codex CLI.</p>
+    <h3>Does it work with API keys?</h3>
+    <p>No. It shows subscription limits only, not pay-as-you-go API usage.</p>
+    <h3>Why does it ask me to run <code>codex</code>?</h3>
+    <p>Your Codex login has expired. Run <code>codex</code> once in Terminal to renew it, and the numbers come back.</p>
+    <h3>Is there a Windows or Linux version?</h3>
+    <p>No, it is a Mac app.</p>
+  </section>
+
+  <section>
+    <h2>Put your limits where you can see them</h2>
+    <p>Install it with a few Terminal commands, or read the source first.</p>
+    <div class="actions">
+      <a class="button" href="#install">Install it</a>
+      <a href="https://github.com/ui-d/claude-limit">View the source on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Claude Limit is <a href="https://github.com/ui-d/claude-limit/blob/main/LICENSE">MIT licensed</a>. Found a problem? <a href="https://github.com/ui-d/claude-limit/issues">Open an issue</a>. Claude is a trademark of Anthropic. ChatGPT and Codex are products of OpenAI.
+  </div>
+</footer>
+</body>
+</html>

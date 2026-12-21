@@ -6,6 +6,8 @@ The menu bar shows a labelled number per limit, for example `5h 27% · 7d 69% ·
 
 If only one of the two is signed in, the app shows just that one.
 
+Website: https://ui-d.github.io/claude-limit/ (source in `docs/`)
+
 > Unofficial. Not affiliated with or endorsed by Anthropic or OpenAI. It relies on undocumented endpoints that can change or disappear at any time.
 
 ## Requirements
