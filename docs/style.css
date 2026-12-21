@@ -291,3 +291,4 @@ h2 br+em:before{content:none}
 }
 #values{white-space:pre}
 @media(max-width:630px),(min-width:851px) and (max-width:1250px){.model{display:none}}
+details pre{margin-top:0;padding-bottom:20px}

@@ -33,6 +33,19 @@ open "/Applications/Miarka.app"
 
 The app is ad-hoc signed and built on your own machine, so there is no download to trust and no Gatekeeper warning.
 
+### Update
+
+Run this in your `miarka` folder. It quits and removes the old app first: macOS can refuse to start a new version that was copied over the old one.
+
+```bash
+git pull
+./scripts/build-app.sh
+pkill -x ClaudeLimit
+rm -rf "/Applications/Miarka.app"
+cp -R "build/Miarka.app" /Applications/
+open "/Applications/Miarka.app"
+```
+
 ## How it works
 
 1. It reads the Claude Code login from the macOS Keychain item `Claude Code-credentials`, through `/usr/bin/security` — the same way Claude Code reads it. The app never writes to the Keychain.

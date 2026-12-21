@@ -86,6 +86,12 @@ cd miarka
 cp -R "build/Miarka.app" /Applications/
 open "/Applications/Miarka.app"</pre><div hidden id="steps"><button id="prev">Previous</button><span id="count"></span><button id="next">Next step</button></div></div>
 <p>Click the numbers in your menu bar and select “Launch at login” to start Miarka automatically.</p>
+<details><summary>Update Miarka</summary><p>Run these commands in your <code>miarka</code> folder. They quit and remove the old app first, because macOS can refuse to start a new version copied over it.</p><pre>git pull
+./scripts/build-app.sh
+pkill -x ClaudeLimit
+rm -rf "/Applications/Miarka.app"
+cp -R "build/Miarka.app" /Applications/
+open "/Applications/Miarka.app"</pre></details>
 <details><summary>Print usage in Terminal</summary><pre>"/Applications/Miarka.app/Contents/MacOS/ClaudeLimit" --print</pre></details></div></section>
 <section id="faq" class="split"><div><p class="eyebrow">FAQ</p><h2>Common <br><em>questions.</em></h2><button class="expand" id="expand">Expand all</button></div><div>
 <details><summary>Is Miarka free?</summary><p>Yes. The app is open source under the MIT license. Your provider subscription is separate.</p></details>
